@@ -29,7 +29,9 @@ const transactionSchema = new mongoose.Schema({
     enum: ['failed', 'completed', 'pending'],
     default: 'pending',
   },
-});
+}, { versionKey: false });
+
+transactionSchema.index({ to: 1, transactionStatus: 1, transactionDate: -1 });
 
 const Transaction = mongoose.model('Transaction', transactionSchema);
 

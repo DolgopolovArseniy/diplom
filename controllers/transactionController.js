@@ -48,7 +48,6 @@ exports.getUserTransactions = catchAsync(async (req, res) => {
   })
     .skip(skip)
     .limit(limit)
-    .select('-__v')
     .sort('-transactionDate');
 
   res.status(200).json({
@@ -103,7 +102,6 @@ exports.createTransaction = catchAsync(async (req, res, next) => {
     to: recipient._id,
   });
 
-  transaction.__v = undefined;
 
   pub.publish(`donations:${recipient._id}`, JSON.stringify(transaction));
 

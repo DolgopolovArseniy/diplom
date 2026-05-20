@@ -19,3 +19,7 @@ config.env
 dist/
 build/
 coverage/
+
+# AI / Agent tooling
+.agents/
+API.md

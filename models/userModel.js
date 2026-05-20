@@ -35,6 +35,8 @@ const userSchema = new mongoose.Schema({
     index: true,
     lowercase: true,
   },
+}, {
+  versionKey: false,
 });
 
 userSchema.pre('save', async function () {
